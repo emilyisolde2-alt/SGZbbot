@@ -3,38 +3,34 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
 WELCOME = (
-    "👋 Welcome to SB24GZ!\n\n"
-    "This is a free educational bot to learn Baccarat rules and basics.\n\n"
-    "Choose below to start:"
+    "🍀 Welcome to SB24 - Lucky24!\n\n"
+    "This is a free educational bot.\n\n"
+    "Choose below to continue:"
 )
 
-RULES = (
-    "📘 Basic Rules:\n\n"
-    "• Goal: get closest to 9\n"
-    "• 10, J, Q, K = 0\n"
-    "• A = 1\n"
-    "• Cards 2-9 = face value\n"
-    "• Last digit counts (15 = 5)"
+INFO = (
+    "📘 Info:\n\n"
+    "SB24 - Lucky24 is a free educational resource bot.\n"
+    "No gambling. No payments. Just learning and updates."
 )
 
-TERMS = (
-    "📖 Terms:\n\n"
-    "• Natural = 8 or 9\n"
-    "• Stand = no more cards\n"
-    "• Hit = draw a card\n"
-    "• Tie = same total"
+TIPS = (
+    "💡 Tips:\n\n"
+    "• Read the basics first\n"
+    "• Learn the terms\n"
+    "• Keep it simple and fun"
 )
 
 ABOUT = (
-    "ℹ️ About:\n\n"
-    "SB24GZ is an educational bot.\n"
-    "No gambling. No payments. Just learning."
+    "ℹ️ About SB24 - Lucky24:\n\n"
+    "Educational bot only.\n"
+    "No real-money features."
 )
 
 def menu():
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("📘 Rules", callback_data="rules")],
-        [InlineKeyboardButton("📖 Terms", callback_data="terms")],
+        [InlineKeyboardButton("📘 Info", callback_data="info")],
+        [InlineKeyboardButton("💡 Tips", callback_data="tips")],
         [InlineKeyboardButton("ℹ️ About", callback_data="about")],
     ])
 
@@ -50,17 +46,17 @@ async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     q = update.callback_query
     await q.answer()
 
-    if q.data == "rules":
-        await q.edit_message_text(RULES, reply_markup=back())
-    elif q.data == "terms":
-        await q.edit_message_text(TERMS, reply_markup=back())
+    if q.data == "info":
+        await q.edit_message_text(INFO, reply_markup=back())
+    elif q.data == "tips":
+        await q.edit_message_text(TIPS, reply_markup=back())
     elif q.data == "about":
         await q.edit_message_text(ABOUT, reply_markup=back())
     elif q.data == "menu":
         await q.edit_message_text(WELCOME, reply_markup=menu())
 
 def main():
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    token = os.environ["LUCKY24_BOT_TOKEN"]
     app = ApplicationBuilder().token(token).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(buttons))
